@@ -21,6 +21,19 @@ BODY = ((BODY_X - 2) * PX, (BODY_Y - 1) * PX, 18 * PX, 11 * PX)  # the part of t
 GONE = 45  # a session that has said nothing for this many seconds is closed
 
 
+STAR = ["....#..#...",
+        ".#..#..#.#.",
+        "..#.#.#.#..",
+        "...####.#.#",
+        "##..#####..",
+        "..#######..",
+        "..#####..##",
+        "#.#.####...",
+        "..#.#.#.#..",
+        ".#.#..#..#.",
+        "...#..#...."]  # the star on his laptop
+
+
 def draw(rect, s, t, walking=False, left=False, cloud=False):
     """Clawd in state `s` at time `t`; `rect(x, y, w, h, colour)` paints one rectangle, in screen pixels"""
     def px(x, y, w=1, h=1, col=ORANGE):
@@ -129,7 +142,9 @@ def draw(rect, s, t, walking=False, left=False, cloud=False):
         metal, dark = (.80, .81, .84), (.55, .56, .60)
         for g, k in ((.4, BLACK), (0, metal)): px(x + 3 - g, y + 5 - g, 8 + 2 * g, 3.5 + 2 * g, k)
         for g, k in ((.4, BLACK), (0, dark)): px(x + 1 - g, y + 8.5 - g, 12 + 2 * g, 1 + 2 * g, k)
-        px(x + 6.5, y + 6.25, 1, 1, ORANGE)
+        for r, row in enumerate(STAR):  # one screen pixel to a dot at the usual size
+            for q, ch in enumerate(row):
+                if ch == "#": px(x + 5.5 + q * .25, y + 5.25 + r * .25, .25, .25, ORANGE)
         for hx, down in ((x + .5, beat % 2), (x + 11.5, 1 - beat % 2)): px(hx - .3, y + 6.2 + down * .75, 2.6, 2.1, SHADE); px(hx, y + 6.5 + down * .75, 2, 1.5)
         if s == "writing":  # lines of text coming out
             for i, w in enumerate((5, 3, 4)):
