@@ -21,17 +21,18 @@ BODY = ((BODY_X - 2) * PX, (BODY_Y - 1) * PX, 18 * PX, 11 * PX)  # the part of t
 GONE = 45  # a session that has said nothing for this many seconds is closed
 
 
-STAR = ["....#..#...",
-        ".#..#..#.#.",
-        "..#.#.#.#..",
-        "...####.#.#",
-        "##..#####..",
-        "..#######..",
-        "..#####..##",
-        "#.#.####...",
-        "..#.#.#.#..",
-        ".#.#..#..#.",
-        "...#..#...."]  # the star on his laptop
+def star(n=13, rays=8):
+    """the star on his laptop: for each dot of an n x n picture, how much of it the star covers (0 to 1). More rays blur at this size"""
+    def inside(x, y):
+        for i in range(rays):
+            t = 2 * math.pi * i / rays; along, off = x * math.cos(t) + y * math.sin(t), abs(y * math.cos(t) - x * math.sin(t))
+            if 0 <= along <= 1 and off <= .115: return True
+        return math.hypot(x, y) < .24
+    k, m = range(6), n / 2
+    return [[min(1, sum(inside((q + (i + .5) / 6 - m) / m, (r + (j + .5) / 6 - m) / m) for i in k for j in k) / 28) for q in range(n)] for r in range(n)]
+
+
+STAR = star()
 
 
 def draw(rect, s, t, walking=False, left=False, cloud=False):
@@ -88,7 +89,7 @@ def draw(rect, s, t, walking=False, left=False, cloud=False):
         each(lambda e: px(e + min(d, 1), ey + 1, 1, 2, BLACK))
     elif s in ("working", "writing"):  # brows down, busy
         for e, dx in ((x + 3, 1), (x + 10, -1)):
-            px(e, ey, 1, 2, BLACK); px(e - (dx > 0), ey - 1, 2, 1, SHADE)
+            px(e, ey - .75, 1, 2, BLACK); px(e - (dx > 0), ey - 1.75, 2, 1, SHADE)
     elif s in ("question", "permission"):  # wide open
         each(lambda e: px(e, ey - 1, 2, 3, BLACK)); each(lambda e: px(e + 1, ey - 1, 1, 1, (1, 1, 1)))
         px(x + 6, y + 5, 2, 2, BLACK)
@@ -140,11 +141,11 @@ def draw(rect, s, t, walking=False, left=False, cloud=False):
         mark([".##.", "#..#", "#..#", ".##.", "...#"], 20.5, 6 + (beat // 4) % 2, (.6, .85, 1))
     if s in ("working", "writing"):  # his laptop, seen from behind, and his hands going at the keys
         metal, dark = (.80, .81, .84), (.55, .56, .60)
-        for g, k in ((.4, BLACK), (0, metal)): px(x + 3 - g, y + 5 - g, 8 + 2 * g, 3.5 + 2 * g, k)
+        for g, k in ((.4, BLACK), (0, metal)): px(x + 3 - g, y + 4.5 - g, 8 + 2 * g, 4 + 2 * g, k)
         for g, k in ((.4, BLACK), (0, dark)): px(x + 1 - g, y + 8.5 - g, 12 + 2 * g, 1 + 2 * g, k)
         for r, row in enumerate(STAR):  # one screen pixel to a dot at the usual size
-            for q, ch in enumerate(row):
-                if ch == "#": px(x + 5.5 + q * .25, y + 5.25 + r * .25, .25, .25, ORANGE)
+            for q, part in enumerate(row):
+                if part: px(x + 7 + (q - 6.5) * .25, y + 4.75 + r * .25, .25, .25, tuple(m + (o - m) * part for m, o in zip(metal, ORANGE)))
         for hx, down in ((x + .5, beat % 2), (x + 11.5, 1 - beat % 2)): px(hx - .3, y + 6.2 + down * .75, 2.6, 2.1, SHADE); px(hx, y + 6.5 + down * .75, 2, 1.5)
         if s == "writing":  # lines of text coming out
             for i, w in enumerate((5, 3, 4)):

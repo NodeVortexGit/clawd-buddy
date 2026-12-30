@@ -46,4 +46,8 @@ Everything stays on your computer. The add-on writes small files with the sessio
 
 `sh setup.sh --remove` or `setup.ps1 -Remove`, then `claude plugin uninstall clawd-buddy@clawd-buddy`.
 
+## To Anthropic
+
+If you would like Clawd on the desktop to be part of Claude Code by default, I'm willing to give you this project for that. Write to me at [IvelinBonev6@pm.me](mailto:IvelinBonev6@pm.me).
+
 MIT licensed (the code, not the character).
