@@ -49,7 +49,7 @@ def draw(rect, s, t, walking=False, left=False, cloud=False):
     # arms
     a = [(3, 3), (3, 3)]
     if s in ("working", "writing"):
-        a = [(4, 3), (3, 3)] if beat % 2 else [(3, 3), (4, 3)]
+        a = []
     elif s == "done":
         a = [(1, 1)] * 2
     elif s in ("question", "permission"):
@@ -75,8 +75,7 @@ def draw(rect, s, t, walking=False, left=False, cloud=False):
         each(lambda e: px(e + min(d, 1), ey + 1, 1, 2, BLACK))
     elif s in ("working", "writing"):  # brows down, busy
         for e, dx in ((x + 3, 1), (x + 10, -1)):
-            px(e, ey + 1, 1, 2, BLACK); px(e - (dx > 0), ey, 2, 1, SHADE)
-        px(x + 6, y + 5, 2, 1, BLACK)
+            px(e, ey, 1, 2, BLACK); px(e - (dx > 0), ey - 1, 2, 1, SHADE)
     elif s in ("question", "permission"):  # wide open
         each(lambda e: px(e, ey - 1, 2, 3, BLACK)); each(lambda e: px(e + 1, ey - 1, 1, 1, (1, 1, 1)))
         px(x + 6, y + 5, 2, 2, BLACK)
@@ -124,13 +123,20 @@ def draw(rect, s, t, walking=False, left=False, cloud=False):
             if (int(t * 4) + i) % 3: mark([".#.", "###", ".#."], mx, my, gold)
     elif s == "reading":  # a page in front of him
         px(x + 4, y + 6, 6, 3, (.97, .96, .93)); px(x + 5, y + 7, 4, 1, (.6, .6, .62))
-    elif s == "writing":  # a pencil
-        px(x + 14 + beat % 2, y + 1, 1, 3, gold); px(x + 14 + beat % 2, y + 4, 1, 1, BLACK)
     elif s == "web":  # a magnifying glass
         mark([".##.", "#..#", "#..#", ".##.", "...#"], 20.5, 6 + (beat // 4) % 2, (.6, .85, 1))
-    elif s == "working":  # sparks from the work
-        if beat % 3: mark(["#"], 4 + beat % 2, 11, gold)
-        if beat % 4: mark(["#"], 23 - beat % 2, 12, gold)
+    if s in ("working", "writing"):  # his laptop, seen from behind, and his hands going at the keys
+        metal, dark = (.80, .81, .84), (.55, .56, .60)
+        for g, k in ((.4, BLACK), (0, metal)): px(x + 3 - g, y + 5 - g, 8 + 2 * g, 3.5 + 2 * g, k)
+        for g, k in ((.4, BLACK), (0, dark)): px(x + 1 - g, y + 8.5 - g, 12 + 2 * g, 1 + 2 * g, k)
+        px(x + 6.5, y + 6.25, 1, 1, ORANGE)
+        for hx, down in ((x + .5, beat % 2), (x + 11.5, 1 - beat % 2)): px(hx - .3, y + 6.2 + down * .75, 2.6, 2.1, SHADE); px(hx, y + 6.5 + down * .75, 2, 1.5)
+        if s == "writing":  # lines of text coming out
+            for i, w in enumerate((5, 3, 4)):
+                if (beat // 3) % 4 > i: mark(["#" * w], 17.5, 9 - i * 2.4, white)
+        else:  # sparks
+            if beat % 3: mark(["#"], 4 + beat % 2, 9, gold)
+            if beat % 4: mark(["#"], 23 - beat % 2, 8, gold)
 
 
 def path(sid, end): return os.path.join(RUN, f"{sid}.{end}")
