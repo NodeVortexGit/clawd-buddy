@@ -1,0 +1,5 @@
+{
+  "name": "clawd-buddy",
+  "owner": { "name": "NodeVortexGit" },
+  "plugins": [{ "name": "clawd-buddy", "source": "./", "description": "A small Clawd on your desktop for every Claude Code session" }]
+}

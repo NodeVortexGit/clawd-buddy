@@ -1,0 +1,9 @@
+{
+  "name": "clawd-buddy",
+  "version": "0.1.0",
+  "description": "A small Clawd on your desktop for every Claude Code session, with a face for what it is doing and a window to answer its questions in",
+  "author": { "name": "NodeVortexGit", "url": "https://github.com/NodeVortexGit" },
+  "repository": "https://github.com/NodeVortexGit/clawd-buddy",
+  "license": "MIT",
+  "keywords": ["desktop", "companion", "status", "notifications"]
+}
