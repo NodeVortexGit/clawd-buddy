@@ -48,6 +48,6 @@ Everything stays on your computer. The add-on writes small files with the sessio
 
 ## To Anthropic
 
-If you would like Clawd on the desktop to be part of Claude Code by default, I'm willing to give you this project for that. Write to me at [IvelinBonev6@pm.me](mailto:IvelinBonev6@pm.me).
+If you would like Clawd on the desktop to be part of Claude Code by default, I'm willing to give you this project for that. Write to me at [ivelinbonev6@pm.me](mailto:ivelinbonev6@pm.me).
 
 MIT licensed (the code, not the character).
